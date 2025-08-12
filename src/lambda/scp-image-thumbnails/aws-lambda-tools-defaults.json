@@ -1,0 +1,27 @@
+
+{
+    "Information" : [
+        "This file provides default values for the deployment wizard inside Visual Studio and the AWS Lambda commands added to the .NET Core CLI.",
+        "To learn more about the Lambda commands with the .NET Core CLI execute the following command at the command line in the project root directory.",
+        "dotnet lambda help",
+        "All the command line options for the Lambda command can be specified in this file."
+    ],
+    "profile"     : "PowerUserAccess-638325003329",
+    "region"      : "ap-southeast-2",
+    "configuration" : "Release",
+    "framework"     : "net6.0",
+    "function-runtime" : "dotnet6",
+    "function-memory-size" : 512,
+    "function-timeout"     : 900,
+    "function-handler"     : "scp-image-thumbnails::scp_image_thumbnails.Function::FunctionHandler",
+    "function-name"        : "subcon-serverless-DEV-Thumbnails",
+    "function-description" : "Lambda function for creating thumbnails for SCP",
+    "package-type"         : "Zip",
+    "function-role"        : "arn:aws:iam::638325003329:role/subcon-serverless-dev-scpLambdaExecutionRole-AWG72T5W4ROV",
+    "function-architecture" : "x86_64",
+    "function-subnets"      : "subnet-0874ea2a177332280,subnet-0b3c5e5834909e074,subnet-0e576d8d7f212db02,subnet-0c9eaee4287a30d76,subnet-0bf022bed0e045cbd,subnet-0691bc28751a87ed3,subnet-01edb4fa0b03cdc51,subnet-09a73d09d636c8588,subnet-01f52965d51b758cd",
+    "function-security-groups" : "sg-05dd533754bd5803b,sg-0513d2a4a30f711b1",
+    "tracing-mode"             : "PassThrough",
+    "environment-variables"    : "\"ACCOUNT_ID\"=\"638325003329\";\"ENV\"=\"dev\"",
+    "image-tag"                : ""
+}

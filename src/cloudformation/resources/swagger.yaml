@@ -1,0 +1,63 @@
+---
+swagger: "2.0"
+info:
+  version: "2020-08-27T06:46:01Z"
+  title: "SCPDocumentGenerator-DEV-API"
+basePath: "/dev"
+schemes:
+- "https"
+paths:
+  /generatepdf:
+    post:
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - in: "body"
+        name: "GeneratePdfRequestModel"
+        required: true
+        schema:
+          $ref: "#/definitions/GeneratePdfRequestModel"
+      responses:
+        "200":
+          description: "Message sent successfully"
+        "500":
+          description: "Internal Server Error"
+      x-amazon-apigateway-request-validator: "Validate body"
+      x-amazon-apigateway-integration:
+        type: "aws_proxy"
+        httpMethod: "POST"
+        uri: !Sub "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${pdfgeneratorsubmit.Arn}/invocations"
+        passthroughBehavior: "WHEN_NO_TEMPLATES"
+        responses:
+          default:
+            statusCode: "200"
+
+definitions:
+  GeneratePdfRequestModel:
+    type: "object"
+    required: 
+    - "TemplateId"
+    - "Payload"
+    properties:
+      TemplateId:
+        type: "string"
+        description: "The ID of the template"
+      Payload:
+        type: "object"
+        description: "The JSON payload for the PDF"
+      Metadata:
+        type: "object"
+        description: "The JSON payload for the PDF"
+        required: 
+        - "ExportPath"
+        properties:
+          ExportPath:
+            type: "string"
+            description: "The path to export the PDF"
+
+x-amazon-apigateway-request-validators:
+  Validate body:
+    validateRequestParameters: false
+    validateRequestBody: true
